@@ -35,7 +35,7 @@ DB_RSYNC_BWLIMIT="${DB_RSYNC_BWLIMIT:-0}"             # Bandwidth limit in KB/s 
 
 # Database connection timeout
 DB_CONNECT_TIMEOUT="${DB_CONNECT_TIMEOUT:-10}"
-DB_PG_BIN="${DB_PG_BIN:-/opt/homebrew/opt/postgresql@18/bin}"
+DB_PG_BIN="${DB_PG_BIN:-/opt/homebrew/opt/postgresql@19/bin}"
 
 # Temporary files for parallel operations
 DB_PARALLEL_TMPDIR="${TMPDIR:-/tmp}/db_parallel_$$"

@@ -269,7 +269,7 @@ distribution:
 
     configuration_required:
       postgres:
-        file: "/opt/homebrew/var/postgresql@18/postgresql.conf"
+        file: "/opt/homebrew/var/postgresql@19/postgresql.conf"
         changes:
           - "shared_buffers = 2GB"
           - "effective_cache_size = 6GB"
