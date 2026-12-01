@@ -12,7 +12,7 @@
 # Dependencies:
 #   - ssh (for remote host access)
 #   - dig (for DNS resolution checking)
-#   - postgresql@18 command-line tools (psql, pg_dump, pg_restore)
+#   - postgresql@19 command-line tools (psql, pg_dump, pg_restore)
 #   - dnsmasq (for DNS management)
 #   - brew services (for service management)
 #
@@ -61,7 +61,7 @@ PROD_DB_HOST="${PROD_DB_HOST:-prod@${PROD_DB_IP}}"
 TEST_DB_HOST="${TEST_DB_HOST:-test@${TEST_DB_IP}}"
 
 # PostgreSQL configuration
-PG_BIN="${PG_BIN:-/opt/homebrew/opt/postgresql@18/bin}"
+PG_BIN="${PG_BIN:-/opt/homebrew/opt/postgresql@19/bin}"
 PG_PORT="${PG_PORT:-5432}"
 
 # Neo4j configuration
@@ -388,7 +388,7 @@ check_postgres_status() {
     fi
 
     local pg_status
-    pg_status=$(ssh "$host" "/opt/homebrew/bin/brew services list | grep postgresql@18" 2>/dev/null || echo "unknown")
+    pg_status=$(ssh "$host" "/opt/homebrew/bin/brew services list | grep postgresql@19" 2>/dev/null || echo "unknown")
 
     if echo "$pg_status" | grep -q "started"; then
         return 0
@@ -1262,7 +1262,7 @@ setup_test_databases() {
     # Verify PostgreSQL is running
     if ! check_postgres_status "$target_host"; then
         echo "Error: PostgreSQL is not running on $target_host" >&2
-        echo "Start PostgreSQL first: ssh $target_host 'brew services start postgresql@18'"
+        echo "Start PostgreSQL first: ssh $target_host 'brew services start postgresql@19'"
         return 1
     fi
 
