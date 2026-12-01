@@ -859,7 +859,7 @@ configuration_changes_required:
   mini2_postgres_prod:
     urgency: CRITICAL
     when: "BEFORE deployment"
-    file: "/opt/homebrew/var/postgresql@18/postgresql.conf"
+    file: "/opt/homebrew/var/postgresql@19/postgresql.conf"
     changes:
       shared_buffers: "2GB (reduced from 4GB)"
       effective_cache_size: "6GB (reduced from 12GB)"
